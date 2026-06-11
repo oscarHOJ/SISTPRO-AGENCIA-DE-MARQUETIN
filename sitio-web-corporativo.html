@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SisTpro — Sitio web corporativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1B2B5E; --gold:#C8A84B; --white:#FFFFFF; --off-white:#F5F4F0; --gray:#7B7A74; --bg:#FCFCFB; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:#FCFCFB; color:#1A1A1A; }
+  a { color: var(--navy); text-decoration:none; }
+  .page-header { padding: 2.5rem 2rem 1.5rem; background:linear-gradient(135deg, var(--navy), #243570); color: var(--white); }
+  .page-header .topbar { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; gap:1rem; }
+  .page-header .topbar a { color:var(--white); font-weight:600; }
+  .page-header h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,3vw,3rem); margin-top:1rem; line-height:1.1; }
+  .page-header p { max-width:720px; margin-top:1rem; color:rgba(255,255,255,0.82); line-height:1.8; }
+  .content { max-width:1100px; margin:0 auto; padding:3rem 2rem; }
+  .content h2 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--navy); margin-bottom:1rem; }
+  .content p { color:var(--gray); line-height:1.8; margin-bottom:1.5rem; }
+  .cards { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:2rem; }
+  .card { background:var(--white); border:1px solid rgba(120,120,120,0.12); border-radius:14px; padding:1.75rem; }
+  .card h3 { margin-bottom:0.75rem; font-size:1.1rem; color:var(--navy); }
+  .card p { color:var(--gray); line-height:1.75; }
+  .cta { margin-top:2rem; text-align:center; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.9rem 1.6rem; border-radius:999px; background:var(--gold); color:var(--navy); font-weight:700; }
+  .footer { padding:2rem; text-align:center; color:var(--gray); font-size:0.88rem; }
+  @media(max-width:720px){ .page-header .topbar { flex-direction:column; align-items:flex-start; } }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <div class="topbar">
+    <a href="index.html">← Volver a SisTpro</a>
+    <span>Servicio detallado</span>
+  </div>
+  <h1>Sitio web corporativo para firmas jurídicas</h1>
+  <p>Un sitio web corporativo es la base de su presencia digital. Diseñamos estructuras claras, contenido institucional y sistemas que representan la seriedad de su firma frente a clientes, aliados y autoridades.</p>
+</header>
+<main class="content">
+  <h2>Qué incluye este servicio</h2>
+  <p>Este servicio está pensado para despachos, firmas y corporaciones que desean proyectar autoridad y facilitar el acceso a sus áreas de práctica. No se trata solo de un sitio, sino de una plataforma estratégica que soporta su crecimiento.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Arquitectura institucional</h3>
+      <p>Diseñamos páginas específicas para áreas de práctica, equipo, valores, casos de éxito y contacto, con una navegación profesional y fácil de utilizar.</p>
+    </div>
+    <div class="card">
+      <h3>Optimización SEO inicial</h3>
+      <p>Configuramos metadatos, títulos, descripciones y estructura semántica para que su firma pueda aparecer en búsquedas relevantes.</p>
+    </div>
+    <div class="card">
+      <h3>Seguridad y soporte</h3>
+      <p>Implementamos certificados SSL, medidas básicas de seguridad y entregamos el proyecto con un entorno preparado para mantenimiento continuo.</p>
+    </div>
+    <div class="card">
+      <h3>Contenido profesional</h3>
+      <p>Asesoramos sobre los textos institucionales, la estructura de servicios y la presentación del equipo para transmitir confianza desde el primer clic.</p>
+  </div>
+  </div>
+  <div class="cta">
+    <p>¿Quiere conversar sobre el sitio ideal para su firma? Podemos agendar una asesoría breve y sin costo.</p>
+    <a class="btn" href="https://wa.me/573108589818?text=Hola%20SisTpro%2C%20quiero%20información%20sobre%20sitio%20web%20corporativo" target="_blank">Contactar por WhatsApp</a>
+  </div>
+</main>
+<footer class="footer">© 2026 SisTpro · Diseño y estrategia digital para firmas jurídicas</footer>
+</body>
+</html>

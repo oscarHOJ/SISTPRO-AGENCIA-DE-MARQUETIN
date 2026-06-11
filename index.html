@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SisTpro — Presencia Digital para Firmas Jurídicas y Corporaciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #1B2B5E;
+    --navy-deep:  #0F1A3A;
+    --navy-mid:   #243570;
+    --gold:       #C8A84B;
+    --gold-light: #E6C96A;
+    --slate:      #2C3E6B;
+    --off-white:  #F5F4F0;
+    --white:      #FFFFFF;
+    --gray-100:   #F0EFEb;
+    --gray-300:   #C9C8C2;
+    --gray-500:   #7B7A74;
+    --gray-700:   #3A3930;
+    --text:       #1A1A1A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15, 26, 58, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,168,75,0.25);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 38px; height: 38px; background: var(--navy);
+    border: 2px solid var(--gold); border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem;
+    color: var(--white);
+  }
+  .nav-logo-text { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 1.25rem; color: var(--white); letter-spacing: -0.01em; }
+  .nav-logo-text span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.875rem;
+    font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold) !important; color: var(--navy-deep) !important; padding: 0.5rem 1.25rem !important; border-radius: 4px; font-weight: 600 !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  #hero {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, rgba(200,168,75,0.14), transparent 24%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08), transparent 18%),
+                linear-gradient(155deg, rgba(27,43,94,0.98) 0%, rgba(30,52,92,0.98) 45%, rgba(35,55,114,0.98) 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 68px;
+  }
+
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(circle at 18% 25%, rgba(200,168,75,0.18), transparent 18%),
+      radial-gradient(circle at 78% 27%, rgba(255,255,255,0.10), transparent 14%),
+      linear-gradient(rgba(200,168,75,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  .hero-watermark {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0.22;
+    z-index: 1;
+    animation: driftLogo 24s ease-in-out infinite;
+  }
+
+  .hero-watermark::before {
+    content: 'SisTpro';
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 16vw, 16rem);
+    font-weight: 800;
+    color: rgba(255,255,255,0.17);
+    letter-spacing: -0.1em;
+    text-shadow: 0 0 80px rgba(20, 36, 72, 0.22);
+    transform: rotate(-3deg);
+    animation: pulseLogo 20s ease-in-out infinite;
+  }
+
+  .hero-watermark::after {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(200,168,75,0.22), transparent 52%);
+    border-radius: 50%;
+    filter: blur(28px);
+    transform: translate(-180px, -120px);
+    animation: floatGlow 18s ease-in-out infinite;
+  }
+
+  @keyframes driftLogo {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-10px, -8px) rotate(-0.5deg); }
+    50% { transform: translate(10px, -14px) rotate(0.5deg); }
+    75% { transform: translate(-8px, 10px) rotate(-0.4deg); }
+  }
+
+  @keyframes pulseLogo {
+    0%, 100% { opacity: 0.18; transform: scale(1); }
+    50% { opacity: 0.26; transform: scale(1.08); }
+  }
+
+  @keyframes floatGlow {
+    0%, 100% { transform: translate(-120px, -90px) scale(1); opacity: 0.88; }
+    50% { transform: translate(-110px, -75px) scale(1.12); opacity: 0.72; }
+  }
+
+  .hero-grid-overlay {
+    animation: shimmerGrid 26s linear infinite;
+  }
+
+  @keyframes shimmerGrid {
+    0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+    50% { background-position: -24px -24px, 24px 24px, 0 0, 0 0; }
+    100% { background-position: 0 0, 0 0, 0 0, 0 0; }
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem; border: 1px solid rgba(200,168,75,0.35); padding: 0.35rem 0.85rem; border-radius: 2px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+    max-width: 520px;
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px; padding: 0.85rem 1.75rem;
+    border-radius: 4px; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy-deep); }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.28); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+  .hero-stat-row { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .hero-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+  .hero-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.55); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .hero-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(200,168,75,0.2); border-radius: 12px; padding: 2rem; backdrop-filter: blur(10px); }
+  .hero-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .hero-card-title { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+  .hero-card-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE8088; }
+  .service-item { display: flex; align-items: flex-start; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .service-item:last-child { border-bottom: none; }
+  .service-icon { width: 36px; height: 36px; flex-shrink: 0; background: rgba(200,168,75,0.15); border: 1px solid rgba(200,168,75,0.3); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .service-label { font-size: 0.875rem; font-weight: 600; color: var(--white); line-height: 1.3; }
+  .service-desc { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 700; color: var(--navy-deep); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .section-lead { font-size: 1.05rem; color: var(--gray-500); max-width: 620px; line-height: 1.75; margin-bottom: 3rem; }
+
+  #portafolio { background: #F9F8F4; }
+  .carousel { position: relative; overflow: hidden; border-radius: 18px; border: 1px solid rgba(201,200,194,0.9); background: var(--white); }
+  .carousel-track { display: flex; transition: transform 0.6s ease; }
+  .carousel-slide { min-width: 100%; padding: 3rem 2rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  .carousel-slide h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); margin-bottom: 0.75rem; }
+  .carousel-slide p { color: var(--gray-600); line-height: 1.8; }
+  .carousel-meta { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 1rem; }
+  .carousel-chip { background: rgba(200,168,75,0.12); color: var(--navy-deep); display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+  .carousel-dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+  .carousel-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(27,43,94,0.15); cursor: pointer; transition: transform 0.3s, background 0.3s; }
+  .carousel-dot.active { background: var(--gold); transform: scale(1.2); }
+
+  #servicios { background: var(--off-white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .service-card { background: var(--white); padding: 2.5rem; border-radius: 14px; border: 1px solid rgba(201,200,194,0.9); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(27,43,94,0.08); }
+  .service-card-num { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1.25rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 0.75rem; }
+  .service-card p { font-size: 0.92rem; color: var(--gray-500); line-height: 1.75; margin-bottom: 1.5rem; }
+  .service-card a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--navy-deep); text-decoration: none; font-weight: 700; }
+  .service-card a:hover { color: var(--gold); }
+
+  .service-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
+  .service-links a { background: var(--white); border: 1px solid rgba(201,200,194,0.9); border-radius: 999px; padding: 0.8rem 1.2rem; color: var(--navy-deep); font-weight: 700; text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .service-links a:hover { background: rgba(200,168,75,0.12); color: var(--gold); }
+
+  #conceptos { background: var(--white); }
+  .concept-split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  .concept-box { border: 1px solid var(--gray-300); border-radius: 8px; overflow: hidden; }
+  .concept-box-header { background: var(--navy-deep); padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; }
+  .concept-box-header.gold-header { background: linear-gradient(120deg, var(--navy-mid), var(--slate)); border-bottom: 2px solid var(--gold); }
+  .concept-box-icon { width: 44px; height: 44px; background: rgba(200,168,75,0.2); border: 1px solid var(--gold); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .concept-box-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+  .concept-box-subtitle { font-size: 0.78rem; color: rgba(255,255,255,0.55); letter-spacing: 0.06em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+  .concept-box-body { padding: 1.75rem 2rem; }
+  .concept-box-body p { font-size: 0.92rem; color: var(--gray-500); line-height: 1.75; margin-bottom: 1rem; }
+  .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .concept-list li { font-size: 0.88rem; color: var(--gray-700); display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5; }
+  .concept-list li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .concept-tag { display: inline-block; margin-top: 1.25rem; background: rgba(27,43,94,0.08); color: var(--navy); font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 50px; letter-spacing: 0.03em; }
+
+  #presentacion { background: var(--navy-deep); }
+  #presentacion h2 { color: var(--white); }
+  #presentacion .section-lead { color: rgba(255,255,255,0.55); }
+  .video-wrapper { margin-top: 2.5rem; border-radius: 10px; overflow: hidden; border: 1px solid rgba(200,168,75,0.25); background: rgba(255,255,255,0.04); padding: 56.25% 0 0 0; position: relative; }
+  .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+  #aliados { background: var(--off-white); }
+  .allies-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; align-items: stretch; }
+  .ally-card { flex: 1; min-width: 260px; background: var(--white); border: 1px solid var(--gray-300); border-radius: 8px; padding: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .ally-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--navy-deep); color: var(--gold); font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 4px; width: fit-content; letter-spacing: 0.04em; font-family: 'JetBrains Mono', monospace; }
+  .ally-card h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy-deep); }
+  .ally-card p { font-size: 0.88rem; color: var(--gray-500); line-height: 1.65; }
+
+  #fundador { background: var(--white); }
+  .founder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-top: 2rem; }
+  .founder-photo-box {
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid rgba(200,168,75,0.18);
+    box-shadow: 0 28px 80px rgba(15,26,58,0.08);
+    background: #fff;
+    max-width: 520px;
+    margin-bottom: 1.8rem;
+  }
+  .founder-photo-box img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    height: auto;
+  }
+  .founder-card { background: var(--off-white); border: 1px solid rgba(201,200,194,0.9); border-radius: 14px; padding: 2.5rem; }
+
+  #audioPlayer { position: fixed; top: 80px; left: 2rem; z-index: 99; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 12px; padding: 1rem; box-shadow: 0 10px 40px rgba(200,168,75,0.3); width: 280px; }
+  .audio-control { display: flex; align-items: center; gap: 0.75rem; }
+  .play-btn { width: 48px; height: 48px; background: var(--navy-deep); border: none; border-radius: 50%; color: var(--gold); font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s, box-shadow 0.2s; }
+  .play-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .audio-info { flex: 1; }
+  .audio-title { display: block; font-weight: 700; color: var(--navy-deep); font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .audio-duration { display: block; font-size: 0.7rem; color: rgba(15,26,58,0.6); }
+  audio { display: none; }
+  .founder-card h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1rem; }
+  .founder-card p { color: var(--gray-600); line-height: 1.8; margin-bottom: 1rem; }
+  .founder-highlights { list-style: none; display: grid; gap: 0.8rem; margin-top: 1rem; }
+  .founder-highlights li { display: flex; gap: 0.8rem; align-items: flex-start; color: var(--gray-700); }
+  .founder-highlights li::before { content: '•'; color: var(--gold); font-size: 1rem; line-height: 1; margin-top: 0.25rem; }
+
+  #proceso { background: var(--white); }
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 2.5rem; border: 1px solid var(--gray-300); border-radius: 8px; overflow: hidden; }
+  .process-step { padding: 2rem 1.75rem; border-right: 1px solid var(--gray-300); position: relative; }
+  .process-step:last-child { border-right: none; }
+  .process-step-n { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--gray-300); line-height: 1; margin-bottom: 0.75rem; }
+  .process-step h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 0.5rem; }
+  .process-step p { font-size: 0.85rem; color: var(--gray-500); line-height: 1.6; }
+
+  #faq { background: var(--off-white); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .faq-item { background: var(--white); border: 1px solid var(--gray-300); border-radius: 6px; overflow: hidden; }
+  .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; cursor: pointer; user-select: none; gap: 1rem; }
+  .faq-question span { font-size: 0.92rem; font-weight: 600; color: var(--navy-deep); line-height: 1.4; }
+  .faq-toggle { width: 24px; height: 24px; flex-shrink: 0; background: var(--navy-deep); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 300; transition: background 0.2s; }
+  .faq-item.open .faq-toggle { background: var(--gold); color: var(--navy-deep); }
+  .faq-answer { display: none; padding: 0 1.5rem 1.25rem; font-size: 0.875rem; color: var(--gray-500); line-height: 1.75; border-top: 1px solid var(--gray-100); padding-top: 1rem; }
+  .faq-item.open .faq-answer { display: block; }
+
+  #contacto { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--slate) 100%); padding: 7rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  #contacto::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px); background-size: 50px 50px; }
+  #contacto .container { position: relative; z-index: 1; }
+  #contacto h2 { color: var(--white); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+  #contacto .section-lead { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; max-width: 560px; }
+  .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .btn-whatsapp, .btn-instagram { display: inline-flex; align-items: center; gap: 10px; padding: 0.9rem 1.75rem; border-radius: 4px; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .btn-whatsapp { background: #25D366; color: var(--white); }
+  .btn-whatsapp:hover { background: #1db954; transform: translateY(-1px); }
+  .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: var(--white); }
+  .btn-instagram:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  #terminos { background: var(--white); padding: 5rem 2rem; }
+  .terms-container { max-width: 800px; margin: 0 auto; }
+  .terms-container h2 { margin-bottom: 0.5rem; }
+  .terms-date { font-size: 0.8rem; color: var(--gray-500); font-family: 'JetBrains Mono', monospace; margin-bottom: 2.5rem; display: block; }
+  .terms-section { margin-bottom: 2rem; }
+  .terms-section h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--gray-100); }
+  .terms-section p, .terms-section li { font-size: 0.88rem; color: var(--gray-500); line-height: 1.8; }
+  .terms-section ul { margin: 0.5rem 0 0 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+  footer { background: var(--navy-deep); padding: 3rem 2rem 2rem; border-top: 1px solid rgba(200,168,75,0.2); }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand p { font-size: 0.875rem; color: rgba(255,255,255,0.5); margin-top: 0.75rem; max-width: 280px; line-height: 1.7; }
+  .footer-col h5 { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; }
+  .footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.35); flex-wrap: wrap; gap: 0.5rem; }
+
+  .icon-wa { display: inline-block; vertical-align: middle; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  @media (max-width: 900px) {
+    .hamburger { display: flex; }
+    .nav-links { display: none; position: fixed; top: 68px; left: 0; right: 0; background: var(--navy-deep); flex-direction: column; gap: 0; padding: 1rem 0; border-bottom: 1px solid rgba(200,168,75,0.2); }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { padding: 0.85rem 2rem; display: block; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .concept-split { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .founder-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { justify-content: center; text-align: center; }
+    #audioPlayer { width: 90vw; left: 50%; transform: translateX(-50%); top: 85px; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.25rem; }
+    .process-steps { grid-template-columns: 1fr; }
+    .process-step { border-right: none; border-bottom: 1px solid var(--gray-300); }
+    .process-step:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">S</div>
+    <span class="nav-logo-text">Sis<span>T</span>pro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#conceptos">Web vs Landing</a></li>
+    <li><a href="#fundador">Fundador</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#terminos">Términos</a></li>
+    <li><a href="https://wa.me/573108589818?text=Hola%20SisTpro%2C%20me%20interesa%20su%20propuesta" target="_blank" class="nav-cta">Cotizar ahora</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div id="audioPlayer">
+  <div class="audio-control">
+    <button class="play-btn" id="playBtn">▶</button>
+    <div class="audio-info">
+      <span class="audio-title">Tu Voz de Autoridad</span>
+      <span class="audio-duration">Escucha nuestro mensaje</span>
+    </div>
+  </div>
+  <audio id="voiceAudio" autoplay>
+    <source src="Tu_Voz_de_Autoridad.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+</div>
+
+<section id="hero">
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-watermark"></div>
+  <div class="hero-inner container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Presencia digital profesional</div>
+      <h1>La presencia digital profesional<br>que tu marca necesita</h1>
+      <p class="hero-sub">
+        Somos una agencia de marketing digital especializada en el sector corporativo. Diseñamos experiencias digitales que generan confianza, posicionamiento y crecimiento para firmas, corporaciones y despachos.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/573108589818?text=Hola%20SisTpro%2C%20me%20interesa%20conocer%20sus%20servicios" target="_blank" class="btn-primary">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52 -.075 -.149 -.669 -1.612 -.916 -2.207 -.242 -.579 -.487 -.5 -.669 -.51 -.173 -.008 -.371 -.01 -.57 -.01 -.198 0 -.52 .074 -.792 .372 -.272 .297 -1.04 1.0１６ -１．０４ ２．４７９ ０ １．４６２ １．０６５ ２．８７５ １．２１３ ３．０７４ .１４９ .１９８ ２．０９６ ３．２ ５．０７７ ４．４８７ .７０９ .３０６ １．２６２ .４８９ １．６９４ .６２５ .７１２ .２２７ １．３６ .１９５ １．８７１ .１１８ .５７１ -.０８５ １．７５８ -.７１９ ２．００６ -₁．４₁₃ .₂₄₈ -₀．₆₉₄ .₂₄₈ -₁．₂₈₉ .₁₇₃ -₁．₄₁₃ -₀．₀₇₄ -₀．₁₂₄ -₀．₂₇₂ -₀．₁₉₈ -₀．５₇ -₀．³⁴⁷z"/><path d="M₁₂ ₀C₅．³⁷³ ₀ ₀ 伍，³⁷³ ₀ ₁₂c₀ ₂．₁²⁷ .５⁵⁸ 肆，¹²¹ ₁，⁵³¹ 伍，⁸⁵L。₀⁵⁷ ✳，₀₀⁷a。⁷⁵。⁷⁵ ₀ 。⁰。⁹³⁵。⁹³⁶l伍，¹⁵伍 -¹，四七³A₁¹，九四 ᴛ ᴛ 。°°°¹² 。²四c六，六²七 。° 。¹²-五。三七三 。°S十八。六²七 。° 。°zm零零零零零零零零零零零零零零零零零 zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero.zero-zero-zero-zero-zero-zero-zero-zero-zero-zero-zero-zero-zero-zero-zero-zero-zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_zero_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_ZERO_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_Zero_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo_ZERo ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro ZEro.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.Zero.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO.ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO ZERO Zero Zero Zero Zero Zero Zero Zero Zero Zero Zero Zero Zero Zero Zero Zero Zero ZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZeroZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROZEROzerozerozerozerozerozerozerozerozerozerozerozerozerozerozerozeroprototype
+        </a>
+        <a href="#servicios" class="btn-ghost">Conocer servicios</a>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <strong>100%</strong>
+          <span>a medida</span>
+        </div>
+        <div class="hero-stat">
+          <strong>72h</strong>
+          <span>primer entregable</span>
+        </div>
+        <div class="hero-stat">
+          <strong>Aliados estratégicos</strong>
+          <span>Para la implementacion de firma electrónica</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <span class="hero-card-title">Servicios activos</span>
+        <span class="hero-card-dot"></span>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🏛️</div>
+        <div>
+          <div class="service-label">Sitio web corporativo</div>
+          <div class="service-desc">Presencia institucional, SEO y posicionamiento.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🎯</div>
+        <div>
+          <div class="service-label">Landing page estratégica</div>
+          <div class="service-desc">Campañas de captación con enfoque en conversión.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">✍️</div>
+        <div>
+          <div class="service-label">Capacitación en firma electrónica</div>
+          <div class="service-desc">Entrenamiento para usar la plataforma de firma electronica.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📈</div>
+        <div>
+          <div class="service-label">Posicionamiento SEO</div>
+          <div class="service-desc">Estrategias para que los clientes lo encuentren primero.</div>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🤖</div>
+        <div>
+          <div class="service-label">IA aplicada y capacitación</div>
+          <div class="service-desc">Entrenamos a su equipo en inteligencia artificial para agilizar procesos, sin dejar de lado la debida diligencia.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portafolio">
+  <div class="container">
+    <div class="section-eyebrow">Portafolio dinámico</div>
+    <h2>Nuestros servicios principales</h2>
+    <p class="section-lead">La mejor forma de entender lo que hacemos es verlo en acción. Este portafolio muestra cómo transformamos mensajes jurídicos en proyectos digitales rentables.</p>
+    <div class="carousel" id="portfolioCarousel">
+      <div class="carousel-track">
+        <div class="carousel-slide">
+          <h3>Sitios web corporativos que hablan por usted</h3>
+          <p>Construimos plataformas con arquitectura clara, contenido institucional y diseños que proyectan confianza ante clientes, proveedores y organismos. Cada sitio es privado, seguro y hecho a la medida de su práctica jurídica.</p>
+          <div class="carousel-meta">
+            <span class="carousel-chip">Diseño institucional</span>
+            <span class="carousel-chip">SEO base</span>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <h3>Landing pages jurídicas para captar clientes</h3>
+          <p>Creamos páginas de aterrizaje enfocadas en un solo objetivo: que su visitante solicite una consulta, descargue un recurso o consulte un servicio específico. Ideal para campañas digitales y resultados medibles.</p>
+          <div class="carousel-meta">
+            <span class="carousel-chip">Alta conversión</span>
+            <span class="carousel-chip">Campañas rápidas</span>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <h3>Capacitación en firma electrónica para su equipo</h3>
+          <p>Entrenamos al personal en el uso de plataformas certificadas de firma electrónica como auco.ai, para que su firma legal administre contratos digitales y documentos jurídicos con seguridad y trazabilidad.</p>
+          <div class="carousel-meta">
+            <span class="carousel-chip">Alianza tecnológica</span>
+            <span class="carousel-chip">Formación práctica</span>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <h3>Implementación de IA y adopción de nuevas herramientas</h3>
+          <p>Instalamos soluciones de inteligencia artificial y formamos al personal para que aprovechen automatización, análisis de datos y generación de contenidos sin perder el control profesional.</p>
+          <div class="carousel-meta">
+            <span class="carousel-chip">IA para marketing</span>
+            <span class="carousel-chip">Capacitación interna</span>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="container">
+    <div class="section-eyebrow">Lo que construimos</div>
+    <h2>Soluciones digitales para quienes no se conforman con una plantilla</h2>
+    <p class="section-lead">Cada proyecto parte de cero. Estudiamos su firma, su área de práctica y su cliente objetivo antes de escribir una sola línea de código.</p>
+    <div class="service-links">
+      <a href="sitio-web-corporativo.html">Sitio web corporativo</a>
+      <a href="landing-page-juridica.html">Landing page jurídica</a>
+      <a href="capacitacion-firma-electronica.html">Capacitación firma electrónica</a>
+      <a href="posicionamiento-seo.html">Posicionamiento SEO</a>
+      <a href="inteligencia-artificial.html">IA aplicada</a>
+      <a href="grabacion-edicion-videos.html">Grabación de video</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-num">01 — Sitio web corporativo</div>
+        <h3>Su firma en línea, 24/7</h3>
+        <p>Desarrollo de sitio web completo con múltiples páginas: quiénes somos, áreas de práctica, equipo, blog jurídico y formulario de contacto. Diseño sobrio, carga rápida y optimizado para búsquedas locales.</p>
+        <a href="sitio-web-corporativo.html">Ver servicio</a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">02 — Landing page de captación</div>
+        <h3>Una página. Un objetivo. Máximos resultados.</h3>
+        <p>Diseñada para convertir visitas en consultas agendadas o descargas de recursos. Ideal para campañas de Google Ads o redes sociales, con foco en experiencia clara y llamada a la acción directa.</p>
+        <a href="landing-page-juridica.html">Ver servicio</a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">03 — Capacitación en firma electrónica</div>
+        <h3>Formación para firmar con confianza</h3>
+        <p>Capacitamos a su equipo en el uso de plataformas asociadas como auco.ai. Enseñamos el flujo completo: creación de documentos, envío de solicitudes, seguimiento de firmas y archivado seguro.</p>
+        <a href="capacitacion-firma-electronica.html">Ver servicio</a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">04 — Posicionamiento SEO</div>
+        <h3>Que lo encuentren antes que a la competencia</h3>
+        <p>Estrategia de palabras clave para servicios jurídicos, optimización técnica, velocidad de carga y estructura semántica. Aumentamos su visibilidad para búsquedas relevantes y clientes potenciales.</p>
+        <a href="posicionamiento-seo.html">Ver servicio</a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">05 — IA aplicada y capacitación interna</div>
+        <h3>Implementamos IA y entrenamos a su equipo</h3>
+        <p>Introducimos herramientas de inteligencia artificial en sus procesos de marketing, redacción y análisis de datos. Capacitación personalizada para que el personal use estas soluciones con criterio y seguridad.</p>
+        <a href="inteligencia-artificial.html">Ver servicio</a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">06 — Grabación y edición de videos</div>
+        <h3>Videos profesionales para impulsar su marca</h3>
+        <p>Producción y edición de contenidos audiovisuales para redes sociales, presentaciones y campañas de reputación. Capacitamos en uso y distribución para que su firma comunique con impacto.</p>
+        <a href="grabacion-edicion-videos.html">Ver servicio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="conceptos">
+  <div class="container">
+    <div class="section-eyebrow">Transparencia de información</div>
+    <h2>¿Qué es un sitio web y qué es una landing page?</h2>
+    <p class="section-lead">Antes de cotizar, es importante que usted entienda exactamente qué está contratando. Aquí la diferencia en términos concretos.</p>
+
+    <div class="concept-split">
+      <div class="concept-box">
+        <div class="concept-box-header">
+          <div class="concept-box-icon">🌐</div>
+          <div>
+            <div class="concept-box-title">Sitio web corporativo</div>
+            <div class="concept-box-subtitle">Multipage · Institucional</div>
+          </div>
+        </div>
+        <div class="concept-box-body">
+          <p>Un sitio web es una presencia digital permanente, con múltiples páginas interconectadas. Es el equivalente digital de su oficina: informa, genera confianza y sirve como punto de referencia.</p>
+          <ul class="concept-list">
+            <li>Estructura de varias páginas (inicio, servicios, equipo, contacto, blog)</li>
+            <li>Navegación interna con menú y secciones</li>
+            <li>Posicionamiento SEO de largo plazo</li>
+            <li>Idóneo para clientes, jueces, organismos e inversores</li>
+            <li>Retorno sostenido en visibilidad y credibilidad</li>
+          </ul>
+          <span class="concept-tag">Ideal para firmas establecidas y corporaciones</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="concept-box-header gold-header">
+          <div class="concept-box-icon">🎯</div>
+          <div>
+            <div class="concept-box-title">Landing page</div>
+            <div class="concept-box-subtitle">Single page · Conversión</div>
+          </div>
+        </div>
+        <div class="concept-box-body">
+          <p>Una landing page es una página única con un solo objetivo: que el visitante realice una acción concreta — agendar una consulta o completar un formulario.</p>
+          <ul class="concept-list">
+            <li>Una sola página sin distracciones de navegación</li>
+            <li>Diseñada para campañas digitales</li>
+            <li>Mide conversiones con exactitud</li>
+            <li>Implementación rápida (48–72 horas)</li>
+            <li>Funciona en paralelo con un sitio web institucional</li>
+          </ul>
+          <span class="concept-tag">Ideal para campañas específicas y lanzamientos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="presentacion">
+  <div class="container">
+    <div class="section-eyebrow" style="color:var(--gold)">Presentación</div>
+    <h2>Conózcanos antes de contactarnos</h2>
+    <p class="section-lead">En el siguiente video presentamos quiénes somos, cómo trabajamos y qué puede esperar de un proyecto con SisTpro.</p>
+    <div class="video-wrapper">
+      <iframe 
+        src="https://player.vimeo.com/video/VIMEO_VIDEO_ID?badge=0&autopause=0&player_id=0&app_id=58479" 
+        allow="autoplay; fullscreen; picture-in-picture" 
+        title="SisTpro — Presentación corporativa">
+      </iframe>
+    </div>
+    <p style="font-size:0.78rem; color:rgba(255,255,255,0.35); margin-top:1rem; text-align:center; font-family:'JetBrains Mono',monospace;">
+      ▸ Reemplace VIMEO_VIDEO_ID con el ID real de su video en Vimeo
+    </p>
+  </div>
+</section>
+
+<section id="aliados">
+  <div class="container">
+    <div class="section-eyebrow">Ecosistema de socios</div>
+    <h2>Aliados estratégicos para su transformación digital</h2>
+    <p class="section-lead">Trabajamos con plataformas certificadas que agregan valor legal y operativo real a su presencia digital.</p>
+
+    <div class="allies-row">
+      <div class="ally-card">
+        <div class="ally-badge">✍️ FIRMA ELECTRÓNICA</div>
+        <h4>auco.ai</h4>
+        <p>Plataforma líder de firma electrónica en Colombia, con validez jurídica según la Ley 527 de 1999 y el Decreto 2364 de 2012. Su firma digital puede procesar contratos, poderes y acuerdos con trazabilidad completa.</p>
+        <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--gold); font-weight:600;">Auco.ai es aliado tecnológico, no un servicio propio, requiere contratación adicional.</p>
+      </div>
+      <div class="ally-card">
+        <div class="ally-badge">☁️ INFRAESTRUCTURA</div>
+        <h4>Hosting certificado y seguridad</h4>
+        <p>Desplegamos sobre infraestructura con certificados SSL/TLS, copias de seguridad automáticas y monitoreo de disponibilidad. Mantenemos su sitio confiable y siempre accesible.</p>
+      </div>
+      <div class="ally-card">
+        <div class="ally-badge">📊 ANALÍTICA</div>
+        <h4>Google Analytics 4 & Search Console</h4>
+        <p>Implementamos analítica para que usted conozca quién visita su sitio, qué páginas prefieren y cómo mejorar su estrategia. Reportes sencillos en lenguaje ejecutivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fundador">
+  <div class="container">
+    <div class="section-eyebrow">Nuestra visión</div>
+    <h2>Conozca al fundador de SisTpro</h2>
+    <p class="section-lead">Oscar Sierra combina formación pública y digital para construir una agencia que entiende tanto el entorno regulatorio como las nuevas tendencias del marketing.</p>
+    <div class="founder-grid">
+      <div>
+        <div class="founder-photo-box">
+          <img src="MARCA%20SISTPRO.jpeg" alt="Foto de Oscar Sierra, fundador de SisTpro">
+        </div>
+        <div class="section-eyebrow" style="color:var(--gold)">Sobre el Fundador</div>
+        <h3>Profesional en administración pública y amante de la visión digital</h3>
+        <p>Oscar Sierra es un profesional en Administración Pública con estudios adicionales en TIC, Derecho, edición de videos y Marketing. Su experiencia se nutre de la comprensión de lo legal y de la estrategia digital.</p>
+        <p>Apasionado por las nuevas tendencias digitales, Oscar es también community manager de Alejo Sierra, el influencer panadero, una marca familiar que representa la combinación de creatividad, disciplina y sensibilidad para construir marcas auténticas.</p>
+      </div>
+      <div class="founder-card">
+        <h3>¿Qué aporta Oscar a su proyecto?</h3>
+        <p>Oscar lidera SisTpro con una mirada integral: entiende procesos administrativos, marcos legales y cómo adaptar la tecnología a equipos reales. Su enfoque es práctico y orientado a resultados generando valor al usuario final.</p>
+        <ul class="founder-highlights">
+          <li>Formación en Administración Pública, TIC y Derecho.</li>
+          <li>Director de estrategia digital en agencia de marketing.</li>
+          <li>Community manager de Alejo Sierra, influencer en el sector gastronómico.</li>
+          <li>Capacita equipos en uso de herramientas digitales y firmas electrónicas.</li>
+          <li>Gestiona proyectos con criterio legal y visión de crecimiento.</li>
+          <li>implementa soluciones a las necesidades de las firmas jurídicas con rigor y creatividad.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="container">
+    <div class="section-eyebrow">Metodología de trabajo</div>
+    <h2>Un proceso claro, sin sorpresas</h2>
+    <p class="section-lead">Sabemos que los profesionales del derecho valoran la predictibilidad. Aquí el camino completo, desde el primer contacto hasta el lanzamiento.</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-n">01</div>
+        <h4>Diagnóstico</h4>
+        <p>Reunión inicial para entender su firma, clientes objetivo y necesidades. Análisis de contexto que define el alcance del proyecto.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-n">02</div>
+        <h4>Propuesta</h4>
+        <p>Entregamos una propuesta clara con alcance, tiempos, inversión y entregables. Todo se formaliza en un contrato de prestación de servicios.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-n">03</div>
+        <h4>Diseño</h4>
+        <p>Prototipo visual en 72 horas. Revisamos juntos y ajustamos antes de iniciar el desarrollo real.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-n">04</div>
+        <h4>Desarrollo</h4>
+        <p>Construcción del sitio, integración de formularios y herramientas, optimización SEO y configuración de hosting.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-n">05</div>
+        <h4>Lanzamiento</h4>
+        <p>Publicación oficial, pruebas móviles, entrega de accesos y capacitación en administración y uso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-eyebrow">Preguntas frecuentes</div>
+    <h2>Lo que los abogados preguntan antes de contratar</h2>
+    <p class="section-lead">Respuestas directas a las dudas más comunes. Si la suya no está aquí, puede consultarnos por WhatsApp.</p>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>¿Cuánto tiempo tarda en estar lista mi página web?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">Un sitio web corporativo completo toma entre 2 y 4 semanas desde la aprobación del diseño. Una landing page puede estar publicada en 48 a 72 horas. Los tiempos dependen de la entrega de contenidos por parte del cliente.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>¿Necesito saber de tecnología para administrar mi sitio?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">No. Entregamos todos los proyectos con un panel sencillo para actualizar textos, imágenes y publicaciones. Además, incluimos una sesión de capacitación en el lanzamiento.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>¿El sitio web queda en mis manos o dependo de SisTpro?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">El sitio web es 100% suyo. Recibe acceso completo al dominio, hosting, panel de administración y código fuente. No generamos dependencias artificiales.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>¿La firma electrónica con auco.ai tiene validez en Colombia?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">Sí. auco.ai opera bajo la Ley 527 de 1999 y el Decreto 2364 de 2012, que reconocen la validez jurídica de la firma electrónica en Colombia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>¿Qué incluye el servicio de mantenimiento mensual?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">Incluye actualizaciones de seguridad, copias de seguridad semanales, renovación de SSL, monitoreo y hasta 2 horas de ajustes de contenido por mes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>¿Pueden reproducir el estilo visual de firmas internacionales?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">Sí. Estudiamos referencias globales y adaptamos su estilo visual con rigor y personalidad propia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>¿Cómo garantizan la confidencialidad de la información?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">Firmamos un acuerdo de confidencialidad (NDA) antes de iniciar cualquier diagnóstico. Toda la información es tratada con estricto carácter confidencial.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="container">
+    <div class="section-eyebrow" style="color:var(--gold); justify-content:center;">Empecemos</div>
+    <h2>Su firma necesita una presencia digital impecable</h2>
+    <p class="section-lead">Una consulta inicial no tiene costo. Cuéntenos sobre su firma y le presentamos una propuesta a medida.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/573108589818?text=Hola%20SisTpro%2C%20quiero%20una%20página%20web%20para%20mi%20firma%20jurídica" target="_blank" class="btn-whatsapp">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.531 5.85L.057 23.007a.75.75 0 00.935.936l5.155-1.473A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.713 9.713 0 01-4.96-1.36l-.355-.213-3.678 1.05 1.052-3.678-.214-.355A9.713 9.713 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        WhatsApp — 310 858 9818
+      </a>
+      <a href="https://www.instagram.com/sistpro_?igsh=eHM3NjZ6bjhjajF1&utm_source=qr" target="_blank" class="btn-instagram">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Seguir en Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="terminos">
+  <div class="terms-container">
+    <div class="section-eyebrow">Transparencia legal</div>
+    <h2>Términos y condiciones</h2>
+    <span class="terms-date">Versión 1.0 · Vigente desde junio de 2026 · Tunja Boyacá, Colombia</span>
+    <div class="terms-section">
+      <h3>1. Identificación del prestador</h3>
+      <p>SisTpro es una empresa de desarrollo web y soluciones digitales con operación en Colombia. Contacto: <strong>hola@sistpro.co</strong> | WhatsApp: <strong>+57 310 858 9818</strong>. El uso de este sitio web implica la aceptación de estos Términos y Condiciones.</p>
+    </div>
+    <div class="terms-section">
+      <h3>2. Objeto de los servicios</h3>
+      <p>SisTpro ofrece servicios de diseño y desarrollo de sitios web corporativos, landing pages, posicionamiento en motores de búsqueda (SEO), mantenimiento web, capacitación en firma electrónica, implementación de inteligencia artificial, producción de video y consultoría de marketing digital.</p>
+    </div>
+    <div class="terms-section">
+      <h3>3. Condiciones generales de contratación</h3>
+      <ul>
+        <li>Todo proyecto inicia con contrato de prestación de servicios que especifica alcance, entregables, plazos y condiciones de pago.</li>
+        <li>El contrato requiere un anticipo del 50% para iniciar el proceso de diseño. El 50% restante se cancela contra entrega del sitio web publicado.</li>
+        <li>Los cambios o adiciones al alcance original se formalizan mediante un Otrosí y pueden implicar ajustes en el costo.</li>
+        <li>El cliente debe entregar los contenidos (textos, imágenes, logotipos, información del equipo) en los formatos y plazos acordados.</li>
+      </ul>
+    </div>
+    <div class="terms-section">
+      <h3>4. Derechos de propiedad intelectual</h3>
+      <p>Al completar el pago total del proyecto, el cliente adquiere la titularidad del sitio web desarrollado, incluyendo diseño, código fuente y activos digitales producidos.</p>
+      <p>Los materiales aportados por el cliente siguen siendo propiedad exclusiva del cliente. SisTpro no se responsabiliza por infracciones de derechos de terceros en contenidos suministrados por el cliente.</p>
+    </div>
+    <div class="terms-section">
+      <h3>5. Confidencialidad</h3>
+      <p>SisTpro se compromete a mantener confidencialidad sobre la información sensible compartida durante el proyecto. A solicitud, se firma un Acuerdo de Confidencialidad (NDA).</p>
+    </div>
+    <div class="terms-section">
+      <h3>6. Limitación de responsabilidad</h3>
+      <ul>
+        <li>SisTpro no garantiza posiciones específicas en motores de búsqueda.</li>
+        <li>No responde por pérdidas de tráfico derivadas de cambios en algoritmos o políticas de plataformas externas.</li>
+        <li>La validez de documentos firmados mediante plataformas aliadas como auco.ai está sujeta a la legislación aplicable y a los términos de la plataforma.</li>
+        <li>SisTpro no se responsabiliza por contenidos falsos, inexactos o ilegales publicados por el cliente.</li>
+      </ul>
+    </div>
+    <div class="terms-section">
+      <h3>7. Protección de datos personales</h3>
+      <p>SisTpro trata datos personales según la Ley 1581 de 2012 y sus decretos reglamentarios. Los datos recolectados en formularios se usan exclusivamente para atender solicitudes comerciales y no se ceden a terceros.</p>
+    </div>
+    <div class="terms-section">
+      <h3>8. Ley aplicable y resolución de controversias</h3>
+      <p>Estos términos se rigen por las leyes de la República de Colombia. Las controversias se someterán primero a negociación directa y, en segunda instancia, a mecanismos alternativos de solución de conflictos.</p>
+    </div>
+    <div class="terms-section">
+      <h3>9. Modificaciones</h3>
+      <p>SisTpro puede actualizar estos términos en cualquier momento. Las modificaciones se publicarán en el sitio web con la fecha de vigencia.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+        <div style="width:34px;height:34px;background:var(--navy-mid);border:2px solid var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--white);">S</div>
+        <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:1.1rem;color:var(--white);">Sis<span style="color:var(--gold)">T</span>pro</span>
+      </div>
+      <p>Diseño y desarrollo web para firmas jurídicas y corporaciones que entienden el valor de una presencia digital impecable.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <a href="sitio-web-corporativo.html">Sitio web corporativo</a>
+      <a href="landing-page-juridica.html">Landing page jurídica</a>
+      <a href="capacitacion-firma-electronica.html">Capacitación en firma electrónica</a>
+      <a href="posicionamiento-seo.html">Posicionamiento SEO</a>
+      <a href="inteligencia-artificial.html">IA y capacitación</a>
+      <a href="grabacion-edicion-videos.html">Producción de video</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="https://wa.me/573108589818" target="_blank">WhatsApp: 310 858 9818</a>
+      <a href="https://www.instagram.com/sistpro_?igsh=eHM3NjZ6bjhjajF1&utm_source=qr" target="_blank">@sistpro_ en Instagram</a>
+      <a href="#terminos">Términos y condiciones</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SisTpro. Todos los derechos reservados. Tunja, Colombia.</span>
+    <span>Aliados: <a href="https://auco.ai" target="_blank" style="color:var(--gold);text-decoration:none;">auco.ai</a> · Firma electrónica certificada</span>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-toggle').textContent = '+';
+    });
+    if (!wasOpen) {
+      item.classList.add('open');
+      item.querySelector('.faq-toggle').textContent = '−';
+    }
+  }
+
+  const portfolioTrack = document.querySelector('#portfolioCarousel .carousel-track');
+  const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+  const dotsContainer = document.getElementById('carouselDots');
+  let currentIndex = 0;
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+    dot.addEventListener('click', () => moveToSlide(index));
+    dotsContainer.appendChild(dot);
+  });
+
+  function moveToSlide(index) {
+    currentIndex = index;
+    portfolioTrack.style.transform = `translateX(-${index * 100}%)`;
+    dotsContainer.querySelectorAll('.carousel-dot').forEach((dot, dotIndex) => {
+      dot.classList.toggle('active', dotIndex === index);
+    });
+  }
+
+  function nextSlide() {
+    const next = (currentIndex + 1) % slides.length;
+    moveToSlide(next);
+  }
+
+  let carouselInterval = setInterval(nextSlide, 4500);
+  document.querySelector('#portfolioCarousel').addEventListener('mouseenter', () => clearInterval(carouselInterval));
+  document.querySelector('#portfolioCarousel').addEventListener('mouseleave', () => {
+    carouselInterval = setInterval(nextSlide, 4500);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .concept-box, .ally-card, .process-step, .faq-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  const playBtn = document.getElementById('playBtn');
+  const voiceAudio = document.getElementById('voiceAudio');
+  let isPlaying = true;
+
+  playBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      voiceAudio.pause();
+      playBtn.textContent = '▶';
+      isPlaying = false;
+    } else {
+      voiceAudio.play();
+      playBtn.textContent = '⏸';
+      isPlaying = true;
+    }
+  });
+
+  voiceAudio.addEventListener('ended', () => {
+    playBtn.textContent = '▶';
+    isPlaying = false;
+  });
+</script>
+</body>
+</html>
